@@ -1,0 +1,7 @@
+{
+  "_note": "History of everything posted to @nestique_stay. Each scheduled run reads this to keep slogans, layouts, stays and photos unique, then appends its own entry.",
+  "posts": [
+    {"date": "2026-12-04", "type": "banner", "file": "banners/feed/01-amelie-slower-kind-of-beautiful.jpg", "stay": "the-amelie-villa", "photo": "photos/the-amelie-villa/bedroom-2.jpg", "layout": "minimal light: headline on the wall above the bed, outlined Book Now pill", "slogan": "Life in the hills is a slower kind of beautiful"},
+    {"date": "2026-12-04", "type": "reel", "file": "reels/01-amelie-villa-reel.mp4", "stay": "the-amelie-villa", "layout": "photo tour with Ken Burns motion, POV opener, brand end card", "slogan": "POV: You wake up here"}
+  ]
+}

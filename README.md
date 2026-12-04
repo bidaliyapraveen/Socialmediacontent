@@ -12,3 +12,12 @@ To add more: drop new `.jpg` files into `banners/feed/` (4:5, 1080×1350), numbe
 - Use photos that logically match the headline (e.g. "mountain views" → a photo where mountains are clearly visible).
 - Keep angles natural and straight (verticals vertical, horizons level).
 - The main subject and the message must both be clearly visible — text never hides what the headline talks about.
+
+## How posting works (from 4 Dec 2026)
+Nothing is made in advance. Each scheduled run **designs a brand-new post at posting time**, saves it here, publishes it and sends it to Praveen:
+- **Banners:** twice a day (about 11:23 AM and 7:23 PM IST). Every banner has a unique layout, an aesthetic, clean design and a slogan never used before.
+- **Reels:** once a week (Friday, about 6:43 PM IST), with original background music.
+- `log.json` is the history of everything posted (stay, photo, layout, slogan) and keeps each new post unique.
+- `refs/` holds Praveen's reference designs. Pinterest and other design references can be used too.
+- `tools/` has the scripts: `enhance.py` (straighten + enhance photos), `build.py`/`build2.py` (banner examples and brand helpers), `reel.py` + `music.py` (Reels with original music).
+- Banners `02`–`12` in `banners/feed` were designed earlier and are kept as examples of past layouts.

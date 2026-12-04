@@ -4,7 +4,9 @@ import sys, numpy as np, wave
 
 SR = 44100
 out, DUR = sys.argv[1], float(sys.argv[2])
-BPM = 76; beat = 60 / BPM; bar = beat * 4
+TR = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+BPM = float(sys.argv[4]) if len(sys.argv) > 4 else 76
+SEED = int(sys.argv[5]) if len(sys.argv) > 5 else 7; beat = 60 / BPM; bar = beat * 4
 N = int(SR * (DUR + 3))                      # extra tail for reverb, trimmed later
 L = np.zeros(N); R = np.zeros(N)
 
@@ -12,6 +14,10 @@ def hz(m): return 440 * 2 ** ((m - 69) / 12)
 # D major: D  A  Bm  G | D  A  G  D(resolve on end card)
 CH = [[50, 57, 62, 66], [45, 57, 61, 64], [47, 54, 59, 62], [43, 55, 59, 62],
       [50, 57, 62, 66], [45, 57, 61, 64], [43, 55, 59, 62], [50, 57, 62, 69]]
+if SEED % 2 == 0:   # alternate progression: I - vi - IV - V
+    CH = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 55, 59, 62], [45, 57, 61, 64]] * 2
+    CH[-1] = [50, 57, 62, 69]
+CH = [[n + TR for n in c] for c in CH]
 
 def env_adsr(n, a, d, s, r):
     e = np.ones(n) * s
@@ -30,6 +36,10 @@ def add(buf, start, sig):
     i = int(start * SR); j = min(N, i + len(sig)); buf[i:j] += sig[:j - i]
 
 t_bar = np.arange(int(bar * SR * 1.25)) / SR
+nb = int(np.ceil(DUR / bar))
+if nb > len(CH): CH = CH[:-1] * ((nb // (len(CH) - 1)) + 1)
+CH = CH[:nb - 1] + [CH[-1] if len(CH) else [50,57,62,69]]
+CH[-1] = [50 + TR, 57 + TR, 62 + TR, 69 + TR]
 for b, chord in enumerate(CH):
     st = b * bar
     if st > DUR: break
@@ -62,7 +72,7 @@ for b, chord in enumerate(CH):
         add(R, st + k * step, tone * vel * pan * 2 * 0.7)
 
 # airy texture: filtered noise swell
-noise = np.random.default_rng(7).standard_normal(N)
+noise = np.random.default_rng(SEED).standard_normal(N)
 air = lowpass(noise, 900) - lowpass(noise, 250)
 swell = 0.5 + 0.5 * np.sin(2 * np.pi * np.arange(N) / SR / (bar * 2) - np.pi / 2)
 L += air * swell * 0.012; R += np.roll(air, 1500) * swell * 0.012

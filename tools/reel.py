@@ -6,8 +6,11 @@ from playwright.async_api import async_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 FS = f"file://{HERE}/node_modules/@fontsource"
 W, H, FPS, XF = 1080, 1920, 30, 0.45
-ENH = f"{HERE}/enh/photos_the-amelie-villa_"
-OUT = f"{HERE}/reel"; os.makedirs(OUT, exist_ok=True)
+import json, sys
+CFG = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else None
+ENH = f"{HERE}/enh/photos_{CFG['slug']}_" if CFG else f"{HERE}/enh/photos_the-amelie-villa_"
+OUT = f"{HERE}/reel/{CFG['slug']}" if CFG else f"{HERE}/reel"; os.makedirs(OUT, exist_ok=True)
+MP4 = CFG["out"] if CFG else f"{OUT}/amelie-villa-reel.mp4"
 
 # (image, seconds, motion, title, subtitle)
 SCENES = [
@@ -20,6 +23,8 @@ SCENES = [
     ("villa-night",       2.8, "zoomin",  "Quiet village nights", "under a sky full of stars"),
     ("END",               3.6, "none",    "", ""),
 ]
+if CFG:
+    SCENES = [tuple(x) for x in CFG["scenes"]] + [("END", 3.6, "none", "", "")]
 
 FONTS = f"""
 @font-face{{font-family:Corm;font-weight:600;src:url({FS}/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2)}}
@@ -59,7 +64,7 @@ body{{background:radial-gradient(ellipse at 50% 35%,#24524b 0%,#173a35 55%,#0f27
 .ph{{font:500 32px/1.6 Mont;color:rgba(246,241,231,.85);margin-top:22px}}
 .ig{{font:500 30px/1 Mont;color:rgba(246,241,231,.7);margin-top:18px}}
 </style></head><body><div class="c"><div class="big">N</div><div class="wm">NESTIQUE</div><div class="tg">STAYS · UTTARAKHAND</div>
-<div class="ln"></div><div class="st">The Amelie Villa</div><div class="pl">3BHK farm stay · Isoti, Pauri Garhwal</div>
+<div class="ln"></div><div class="st">__ST__</div><div class="pl">__PL__</div>
 <div class="btn">BOOK NOW</div><div class="web">nestiquestay.com</div>
 <div class="ph">📞 +91 96540 52393 · +91 98914 97419</div><div class="ig">@nestique_stay</div></div></body></html>"""
 
@@ -68,7 +73,7 @@ async def render_overlays():
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
         pg = await b.new_page(viewport={"width": W, "height": H})
         for i, (img, dur, mot, t, s) in enumerate(SCENES):
-            html = END_HTML if img == "END" else scene_html(t, s)
+            html = (END_HTML.replace("__ST__", CFG["end_title"] if CFG else "The Amelie Villa").replace("__PL__", CFG["end_line"] if CFG else "3BHK farm stay · Isoti, Pauri Garhwal")) if img == "END" else scene_html(t, s)
             f = f"{OUT}/ov{i}.html"; open(f, "w").write(html)
             await pg.goto("file://" + f); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(250)
             await pg.screenshot(path=f"{OUT}/ov{i}.png", omit_background=(img != "END"))
@@ -152,7 +157,7 @@ def main():
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-profile:v", "high",
-                           "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", f"{OUT}/amelie-villa-reel.mp4"], stdin=subprocess.PIPE)
+                           "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", MP4 + ".silent.mp4"], stdin=subprocess.PIPE)
     for k in range(n):
         t = k / FPS
         act = [i for i, s in enumerate(starts) if s <= t < s + SCENES[i][1]]
@@ -170,6 +175,11 @@ def main():
         if k in (int(1.5 * FPS), int(starts[3] * FPS + 40), n - 20):
             cv2.imwrite(f"{OUT}/check_{k}.jpg", cv2.cvtColor(out, cv2.COLOR_RGB2BGR))
     ff.stdin.close(); ff.wait()
-    print("frames", n, "seconds", round(total, 1))
+    mus = CFG.get("music", [0, 76, 7]) if CFG else [0, 76, 7]
+    subprocess.run(["python3", f"{HERE}/music.py", f"{OUT}/music.wav", str(total), *map(str, mus)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", MP4 + ".silent.mp4", "-i", f"{OUT}/music.wav", "-map", "0:v", "-map", "1:a",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", MP4], check=True)
+    os.remove(MP4 + ".silent.mp4")
+    print("frames", n, "seconds", round(total, 1), MP4)
 
 main()
