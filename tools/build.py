@@ -131,7 +131,7 @@ POSTS["03-prakashdeep-come-home-to-the-hills"] = page(f"""
 .btn{{background:{GOLD};color:{RIVER};padding:20px 56px;font-size:24px}}
 """, f"""<div class="bg"></div><div class="shade"></div><div class="curve"></div>
 <div class="abs" style="right:64px;top:60px">{logo('light')}</div>
-<div class="h"><div class="a">COME HOME</div><div class="b">TO THE HILLS</div>
+<div class="h"><div class="a">COME HOME</div><div class="b">TO GARHWAL</div>
 <div class="c">The Prakashdeep Villa — a peaceful 3BHK near Satpuli, Pauri Garhwal.</div></div>
 <div class="feat">
  <div>{ICON['cup']}<b>Breakfast Included</b><i>Start every hill morning right.</i></div>
@@ -247,7 +247,7 @@ POSTS["07-the-spacious-weekend-escape"] = page(f"""
 .bar{{position:absolute;left:0;right:0;bottom:0;height:110px;background:#fff;display:flex;align-items:center;justify-content:center}}
 """, f"""<div class="photo"></div><div class="edge"></div>
 <div class="badge"><div class="mark">N</div><b>NESTIQUE</b><i>STAYS · UTTARAKHAND</i></div>
-<div class="txt"><div class="a">WEEKEND</div><div class="b">ESCAPE</div><div class="s">Mountains. Ganga. You.</div>
+<div class="txt"><div class="a">WEEKEND</div><div class="b">ESCAPE</div><div class="s">Room for everyone.</div>
 <div class="r"></div><div class="c">THE SPACIOUS · 2BHK, RISHIKESH</div><div class="d">BOOK YOUR STAY NOW</div></div>
 <div class="bar">{contacts(color=RIVER, sep='#c9d5cc', size=25)}</div>""")
 

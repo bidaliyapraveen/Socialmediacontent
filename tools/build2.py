@@ -81,7 +81,7 @@ for k, x in enumerate([60, 170, 280, 380, 470, 610, 700, 800, 910, 1020]):
 for k, x in enumerate([90, 300, 780, 990]):   # top vertical folds
     folds += f'<path d="M{x} 0 L {x + (540 - x) * 0.15} 420" stroke="rgba(120,110,95,.08)" stroke-width="30" fill="none" filter="url(#bl)"/>'
 P["11-spacious-unveiling-the-hills"] = page(GLASS_CSS + f"""
-.bg{{background-image:url({B.img('the-spacious/balcony-view')});background-position:50% 70%;background-size:auto 118%}}
+.bg{{background-image:url({B.img('the-spacious/balcony-sunrise')});background-position:50% 0;background-size:1500px auto}}
 .cur{{position:absolute;inset:0}}
 .t{{position:absolute;top:300px;color:#1f2321}} .t .a{{font:300 50px/1 Mont;color:#555a56}} .t .b{{font:700 70px/1.05 Mont;letter-spacing:.01em}}
 .tl{{left:80px}} .tr{{right:80px;text-align:right}}
