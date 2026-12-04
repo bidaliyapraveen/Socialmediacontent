@@ -1,6 +1,6 @@
 # Nestique — Instagram banners
 
-Claude posts one banner from this repo to Instagram (@thenestiquerishikesh) every day via Buffer, and only from here.
+Claude posts one banner from this repo to Instagram (@nestique_stay) every day via Buffer, and only from here.
 
 - `banners/feed/` — 1080×1350 feed banners. Posted in file-name order (01, 02, …); each is used once.
 - `banners/stories/` — matching 9:16 story versions (`<same name>-story.jpg`). Posted the same day with a link sticker to nestiquestay.com, so "Book Now" lands on the website.
