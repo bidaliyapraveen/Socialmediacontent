@@ -26,6 +26,14 @@
       "photo": "photos/tapovan-tranquil/ganga-sunset.jpg",
       "layout": "boarding pass: cream ticket card on green, photo with slogan, FROM/TO route, perforation notches, barcode + Book Now",
       "slogan": "Where the Ganga turns to gold"
+    },
+    {
+      "date": "2026-12-11",
+      "type": "reel",
+      "file": "reels/02-prakashdeep-villa-reel.mp4",
+      "stay": "the-prakashdeep-villa",
+      "layout": "photo tour: clouds-valley hook -> porch -> king bed -> Garhwali thali -> terrace -> porch at night; motion zoomout/panL/zoomin/panR/panR/zoomin; music [-3,88,23]",
+      "slogan": "POV: The clouds roll in below you"
     }
   ]
 }
