@@ -34,6 +34,60 @@
       "stay": "the-prakashdeep-villa",
       "layout": "photo tour: clouds-valley hook -> porch -> king bed -> Garhwali thali -> terrace -> porch at night; motion zoomout/panL/zoomin/panR/panR/zoomin; music [-3,88,23]",
       "slogan": "POV: The clouds roll in below you"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "banner",
+      "file": "banners/feed/14-d2-laxman-jhula-book-your-staycation.jpg",
+      "stay": "d2-laxman-jhula",
+      "photo": "photos/d2-laxman-jhula/bedroom.jpg",
+      "layout": "two-tone bold sans top-right (cream lowercase + white caps) over room, gold pill bottom",
+      "slogan": "Book your staycation"
+    },
+    {
+      "date": "2026-12-15",
+      "type": "banner",
+      "file": "banners/feed/15-tapovan-tranquil-book-a-calm-stay.jpg",
+      "stay": "tapovan-tranquil",
+      "photo": "photos/tapovan-tranquil/bedroom.jpg",
+      "layout": "warm moody: bed left, dark right gradient with bold script headline, stacked phones bottom-right",
+      "slogan": "Book a calm stay in Tapovan!"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "banner",
+      "file": "banners/feed/16-doon-vista-a-day-a-week-a-month.jpg",
+      "stay": "doon-vista-studio",
+      "photo": "photos/doon-vista-studio/bedroom-day.jpg",
+      "layout": "cream wash top, Playfair questions + diamond rule, 4-icon amenity strip, solid green footer bar",
+      "slogan": "A Day? A Week? A Month?"
+    },
+    {
+      "date": "2026-12-16",
+      "type": "banner",
+      "file": "banners/feed/17-doon-square-comfort-and-calm.jpg",
+      "stay": "the-doon-square-suites",
+      "photo": "photos/the-doon-square-suites/bedroom.jpg",
+      "layout": "white fade from left, big two-colour Bricolage (gold/charcoal) with gold rule, photo right",
+      "slogan": "The ultimate in comfort & calm"
+    },
+    {
+      "date": "2026-12-17",
+      "type": "banner",
+      "file": "banners/feed/18-spacious-hello-weekend.jpg",
+      "stay": "the-spacious",
+      "photo": "photos/the-spacious/living-room-bright.jpg",
+      "layout": "script 'Hello,' + big yellow Playfair 'Weekend.' over darkened ceiling, centred logo",
+      "slogan": "Hello, Weekend."
+    },
+    {
+      "date": "2026-12-17",
+      "type": "banner",
+      "file": "banners/feed/19-pauri-villas-book-your-hill-stay.jpg",
+      "stay": "the-amelie-villa + the-prakashdeep-villa",
+      "photo": "photos/the-amelie-villa/terrace-mountains.jpg",
+      "layout": "three Instagram-post cards on blurred green bg, logo tab top, gold serif headline",
+      "slogan": "Book your hill stay"
     }
   ]
 }
