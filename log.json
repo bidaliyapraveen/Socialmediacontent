@@ -88,6 +88,14 @@
       "photo": "photos/the-amelie-villa/terrace-mountains.jpg",
       "layout": "three Instagram-post cards on blurred green bg, logo tab top, gold serif headline",
       "slogan": "Book your hill stay"
+    },
+    {
+      "date": "2026-12-20",
+      "type": "reel",
+      "file": "reels/03-cozy-tapovan-reel.mp4",
+      "stay": "cozy-tapovan",
+      "layout": "photo tour: bedroom morning hook -> curtained living nook -> canopy reading nook -> kitchen -> Ganga sunset -> fairy-light balcony at night; motion panR/zoomout/panL/zoomin/panR/zoomout; music [2,82,42]",
+      "slogan": "POV: Slow mornings in Tapovan"
     }
   ]
 }
