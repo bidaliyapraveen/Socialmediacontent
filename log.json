@@ -96,6 +96,60 @@
       "stay": "cozy-tapovan",
       "layout": "photo tour: bedroom morning hook -> curtained living nook -> canopy reading nook -> kitchen -> Ganga sunset -> fairy-light balcony at night; motion panR/zoomout/panL/zoomin/panR/zoomout; music [2,82,42]",
       "slogan": "POV: Slow mornings in Tapovan"
+    },
+    {
+      "date": "2026-12-23",
+      "type": "banner",
+      "file": "banners/feed/22-d1-raft-by-day-rest-by-night.jpg",
+      "stay": "d1-laxman-jhula",
+      "photo": "photos/d1-laxman-jhula/ganga-rafting.jpg",
+      "layout": "split screen: Ganga rafting photo top, living room bottom, cream headline band between",
+      "slogan": "Raft by day. Rest by night."
+    },
+    {
+      "date": "2026-12-24",
+      "type": "banner",
+      "file": "banners/feed/20-doon-vista-chai-first.jpg",
+      "stay": "doon-vista-studio",
+      "photo": "photos/doon-vista-studio/tea-tray.jpg",
+      "layout": "taped to-do note with ticked checkbox over tea tray, green footer",
+      "slogan": "Chai first. Plans later."
+    },
+    {
+      "date": "2026-12-24",
+      "type": "banner",
+      "file": "banners/feed/21-spacious-all-is-cozy.jpg",
+      "stay": "the-spacious",
+      "photo": "photos/the-spacious/canopy-nook.jpg",
+      "layout": "Christmas bauble holding the photo on dark green with snow",
+      "slogan": "All is calm, all is cozy."
+    },
+    {
+      "date": "2026-12-25",
+      "type": "banner",
+      "file": "banners/feed/23-prakashdeep-out-of-office.jpg",
+      "stay": "the-prakashdeep-villa",
+      "photo": "photos/the-prakashdeep-villa/clouds-valley.jpg",
+      "layout": "auto-reply email card over cloud valley",
+      "slogan": "I'm above the clouds."
+    },
+    {
+      "date": "2026-12-25",
+      "type": "banner",
+      "file": "banners/feed/24-amelie-smell-the-roses.jpg",
+      "stay": "the-amelie-villa",
+      "photo": "photos/the-amelie-villa/garden-roses.jpg",
+      "layout": "magazine cover with NESTIQUE masthead and white border",
+      "slogan": "Stop. Smell the roses."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "banner",
+      "file": "banners/feed/25-new-year-new-view.jpg",
+      "stay": "the-amelie-villa",
+      "photo": "photos/the-amelie-villa/hills-sunset.jpg",
+      "layout": "giant 2027 numerals in the sky over hills",
+      "slogan": "New year. New view."
     }
   ]
 }
