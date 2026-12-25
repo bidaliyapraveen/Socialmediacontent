@@ -150,6 +150,14 @@
       "photo": "photos/the-amelie-villa/hills-sunset.jpg",
       "layout": "giant 2027 numerals in the sky over hills",
       "slogan": "New year. New view."
+    },
+    {
+      "date": "2026-12-25",
+      "type": "reel",
+      "file": "reels/04-ganga-serenity-reel.mp4",
+      "stay": "the-ganga-serenity",
+      "layout": "photo tour: Ganga sunrise ghat hook -> balcony view -> living room sofas -> king bed -> kitchen -> building lit at night; motion zoomout/panR/zoomin/panL/zoomout/panL; music [5,94,61]",
+      "slogan": "POV: Sunrise on the Ganga"
     }
   ]
 }
